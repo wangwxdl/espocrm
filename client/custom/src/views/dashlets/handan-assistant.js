@@ -106,7 +106,7 @@ define('custom:views/dashlets/handan-assistant', ['views/dashlets/abstract/base'
                             }
                             slots.set(placeholder, value);
                         }
-                        setExecution('正在请求免费模型解释指令…');
+                        setExecution('正在请求 API 模型解释指令…');
                         const result = await Espo.Ajax.postRequest('HandanHarness/interpret', {prompt:input, publicOnly:true});
                         if (result.error) throw new Error(result.error);
                         if (typeof result.command !== 'string') throw new Error('模型返回的指令无效。');

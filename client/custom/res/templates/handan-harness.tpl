@@ -21,7 +21,7 @@
                     <label>处理方式
                         <select class="form-control" name="mode">
                             <option value="local">本地命令</option>
-                            <option value="cloud">云 AI · NVIDIA Nemotron 3 Ultra Free</option>
+                            <option value="cloud">API 模型 · DeepSeek V4.1 Flash</option>
                         </select>
                     </label>
                     <label>销售指令
@@ -35,7 +35,7 @@
                             <label>[[C]]<input class="form-control" name="slotC" maxlength="150" autocomplete="off"></label>
                             <label>[[D]]<input class="form-control" name="slotD" maxlength="150" autocomplete="off"></label>
                         </div>
-                        <label><input type="checkbox" name="publicOnly"> 我确认仅发送非机密且不含个人数据的指令到 OpenRouter</label>
+                        <label><input type="checkbox" name="publicOnly"> 我确认仅发送非机密且不含个人数据的指令到 DeepSeek 网关</label>
                     </section>
                     <div class="btn-group">
                         <button class="btn btn-primary" type="submit">发送</button>
