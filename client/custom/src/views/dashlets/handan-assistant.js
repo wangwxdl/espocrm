@@ -38,8 +38,23 @@ define('custom:views/dashlets/handan-assistant', ['views/dashlets/abstract/base'
             const confirm = root.querySelector('[data-role=confirm]');
             const exportButton = root.querySelector('[data-role=export]');
             const send = form.querySelector('[type=submit]');
+            const mode = form.elements.namedItem('mode');
+            const approval = form.elements.namedItem('publicOnly');
+            const execution = root.querySelector('[data-role=execution]');
+            const setExecution = text => { if (execution) execution.textContent = text; };
             let pending = null;
             let report = null;
+
+            if (mode) {
+                mode.addEventListener('change', () => {
+                    root.querySelector('[data-role=cloud-controls]').hidden = mode.value !== 'cloud';
+                    form.elements.namedItem('message').placeholder = mode.value === 'cloud'
+                        ? '例如：我想核对名为 [[A]] 的客户是否已录入'
+                        : '例如：查询客户 河北';
+                    approval.checked = false;
+                });
+                form.elements.namedItem('message').addEventListener('input', () => { approval.checked = false; });
+            }
 
             const setAnswer = (title, lines = [], bars = []) => {
                 const heading = document.createElement('strong');
@@ -78,7 +93,33 @@ define('custom:views/dashlets/handan-assistant', ['views/dashlets/abstract/base'
                 send.disabled = true;
                 setAnswer('正在处理…');
                 try {
-                    const command = parse(form.elements.namedItem('message').value);
+                    const input = form.elements.namedItem('message').value;
+                    let normalized = input;
+                    if (mode?.value === 'cloud') {
+                        if (!approval.checked) throw new Error('请先确认云端只会收到非敏感指令。');
+                        const placeholders = [...new Set(input.match(/\[\[[A-D]\]\]/gu) || [])];
+                        const slots = new Map();
+                        for (const placeholder of placeholders) {
+                            const value = form.elements.namedItem('slot' + placeholder[2]).value.trim();
+                            if (!value || /[;\r\n；]/u.test(value) || /\[\[/u.test(value)) {
+                                throw new Error('请填写占位符的本地值，且勿包含分号、换行或嵌套占位符。');
+                            }
+                            slots.set(placeholder, value);
+                        }
+                        setExecution('正在请求免费模型解释指令…');
+                        const result = await Espo.Ajax.postRequest('HandanHarness/interpret', {prompt:input, publicOnly:true});
+                        if (result.error) throw new Error(result.error);
+                        if (typeof result.command !== 'string') throw new Error('模型返回的指令无效。');
+                        const outputSlots = new Set(result.command.match(/\[\[[A-D]\]\]/gu) || []);
+                        if (outputSlots.size !== slots.size || [...outputSlots].some(key => !slots.has(key))) {
+                            throw new Error('模型未正确保留所有占位符，请调整问法后重试。');
+                        }
+                        setExecution('云 AI 解析：' + result.command);
+                        normalized = result.command.replace(/\[\[[A-D]\]\]/gu, placeholder => slots.get(placeholder));
+                    } else {
+                        setExecution('本地命令 · 由当前账号执行');
+                    }
+                    const command = parse(normalized);
                     if (command.action === 'create') {
                         pending = await this.draft(command);
                         confirm.hidden = false;

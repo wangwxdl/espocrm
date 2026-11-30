@@ -1,0 +1,7 @@
+[
+    {
+        "route": "/HandanHarness/interpret",
+        "method": "post",
+        "actionClassName": "Espo\\Custom\\Api\\InterpretSalesCommand"
+    }
+]

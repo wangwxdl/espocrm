@@ -1,3 +1,4 @@
+<p><a href="#HandanHarness">打开销售 AI Harness</a></p>
 <form data-role="assistant-form">
     <label>告诉我你想做什么<textarea class="form-control" rows="2" maxlength="600" name="message" placeholder="例如：查询联系人 张三" required></textarea></label>
     <div class="btn-group">
