@@ -28,12 +28,8 @@ final class InterpretSalesCommand implements Action
         $body = $request->getParsedBody();
         $prompt = trim(is_string($body->prompt ?? null) ? $body->prompt : '');
 
-        if ($prompt === '' || strlen($prompt) > 1800 || ($body->publicOnly ?? false) !== true) {
-            return $this->error('请输入不包含机密信息或个人数据的指令，并确认外发范围。');
-        }
-
-        if (preg_match('/[\w.+-]+@[\w.-]+\.[a-z]{2,}|\+?\d[\d -]{6,}\d/iu', $prompt)) {
-            return $this->error('检测到疑似邮箱或电话号码，请改用占位符并在本地填写。');
+        if ($prompt === '' || strlen($prompt) > 2400) {
+            return $this->error('请输入有效的查询或录入指令。');
         }
 
         $path = 'data/handan-deepseek.key';
@@ -47,7 +43,7 @@ final class InterpretSalesCommand implements Action
 你是销售意图解释器。只输出 JSON 对象 {"command":"单条命令"}，不要输出解释。你不执行操作，也不访问 CRM。
 允许命令：新增客户 名称；新增联系人 名称；查询客户 关键词；查询联系人 关键词；查询线索 关键词；查询商机 关键词；查询任务 关键词；查询会议 关键词；商机阶段图；销售看板。
 新增命令可用分号添加字段：客户=名称（只适用联系人）；电话=值；邮箱=值。
-原样保留输入里的 [[A]]、[[B]]、[[C]]、[[D]]。不要自行添加名称、关键词或联系方式。明确要求列出所有记录时才可以省略查询关键词。无法表达的筛选、日期、编辑、删除或通用聊天返回 {"command":""}。
+从用户原话提取客户名、姓名、关键词和明确提供的联系方式，保持原样。不要猜测或改写名称。明确要求列出所有记录时才可以省略查询关键词。无法表达的筛选、日期、编辑、删除或通用聊天返回 {"command":""}。
 PROMPT;
         $payload = [
             'model' => self::MODEL,
