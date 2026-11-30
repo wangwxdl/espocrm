@@ -1,0 +1,77 @@
+[
+    {
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "parent"
+                }
+            ],
+            [
+                {
+                    "name": "status"
+                },
+                false
+            ],
+            [
+                {
+                    "name": "dateStart"
+                },
+                {
+                    "name": "dateEnd"
+                }
+            ],
+            [
+                {
+                    "name": "duration"
+                },
+                {
+                    "name": "reminders"
+                }
+            ],
+            [
+                {
+                    "name": "description"
+                }
+            ],
+            [
+                {
+                    "name": "salesVisitType"
+                },
+                false
+            ],
+            [
+                {
+                    "name": "salesVisitPlan",
+                    "fullWidth": true
+                }
+            ],
+            [
+                {
+                    "name": "salesRecording",
+                    "fullWidth": true
+                }
+            ],
+            [
+                {
+                    "name": "salesTranscript",
+                    "fullWidth": true
+                }
+            ],
+            [
+                {
+                    "name": "salesVisitSummary",
+                    "fullWidth": true
+                }
+            ],
+            [
+                {
+                    "name": "salesActionSuggestion",
+                    "fullWidth": true
+                }
+            ]
+        ]
+    }
+]

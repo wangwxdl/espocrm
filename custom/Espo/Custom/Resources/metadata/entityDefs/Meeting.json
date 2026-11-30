@@ -1,0 +1,28 @@
+{
+    "fields": {
+        "salesVisitType": {
+            "type": "enum",
+            "options": [
+                "FirstVisit",
+                "AfterSales",
+                "Demo"
+            ],
+            "audited": true
+        },
+        "salesVisitPlan": {
+            "type": "text"
+        },
+        "salesRecording": {
+            "type": "attachmentMultiple"
+        },
+        "salesTranscript": {
+            "type": "text"
+        },
+        "salesVisitSummary": {
+            "type": "text"
+        },
+        "salesActionSuggestion": {
+            "type": "text"
+        }
+    }
+}

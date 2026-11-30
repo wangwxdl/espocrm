@@ -1,0 +1,69 @@
+[
+    {
+        "label": "",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "parent"
+                }
+            ],
+            [
+                {
+                    "name": "status"
+                },
+                {
+                    "name": "priority"
+                }
+            ],
+            [
+                {
+                    "name": "dateStart"
+                },
+                {
+                    "name": "dateCompleted"
+                }
+            ],
+            [
+                {
+                    "name": "dateEnd"
+                },
+                {
+                    "name": "reminders"
+                }
+            ],
+            [
+                {
+                    "name": "description",
+                    "fullWidth": true
+                }
+            ],
+            [
+                {
+                    "name": "attachments",
+                    "fullWidth": true
+                }
+            ],
+            [
+                {
+                    "name": "salesPlanPeriod"
+                },
+                false
+            ],
+            [
+                {
+                    "name": "salesVisitType"
+                },
+                false
+            ],
+            [
+                {
+                    "name": "salesVisitPlan",
+                    "fullWidth": true
+                }
+            ]
+        ]
+    }
+]

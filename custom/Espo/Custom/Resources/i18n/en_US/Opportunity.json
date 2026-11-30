@@ -1,0 +1,12 @@
+{
+    "fields": {
+        "salesProductLine": "Product line",
+        "salesNextAction": "Next sales action"
+    },
+    "options": {
+        "salesProductLine": {
+            "CloudGalaxy": "金蝶云星空",
+            "Lingee": "金蝶灵基 Lingee"
+        }
+    }
+}

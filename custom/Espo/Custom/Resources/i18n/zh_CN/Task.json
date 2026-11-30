@@ -1,0 +1,20 @@
+{
+    "fields": {
+        "salesPlanPeriod": "计划周期",
+        "salesVisitType": "计划分类",
+        "salesVisitPlan": "拜访方案"
+    },
+    "options": {
+        "salesPlanPeriod": {
+            "Day": "日计划",
+            "Week": "周计划",
+            "Month": "月计划"
+        },
+        "salesVisitType": {
+            "SalesPlan": "销售计划",
+            "FirstVisit": "第一次拜访",
+            "AfterSales": "售后回访",
+            "Demo": "产品演示"
+        }
+    }
+}

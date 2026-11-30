@@ -1,0 +1,10 @@
+{
+    "fields": {
+        "prospectDistrict": "邯郸区县",
+        "prospectSourceUrl": "公开来源链接",
+        "prospectSourceName": "来源平台",
+        "prospectVerifiedOn": "联系方式核实日期",
+        "prospectSignal": "发现依据及待核实项"
+    },
+    "options": {}
+}

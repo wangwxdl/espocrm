@@ -1,0 +1,26 @@
+{
+    "fields": {
+        "salesPlanPeriod": {
+            "type": "enum",
+            "options": [
+                "Day",
+                "Week",
+                "Month"
+            ],
+            "audited": true
+        },
+        "salesVisitType": {
+            "type": "enum",
+            "options": [
+                "SalesPlan",
+                "FirstVisit",
+                "AfterSales",
+                "Demo"
+            ],
+            "audited": true
+        },
+        "salesVisitPlan": {
+            "type": "text"
+        }
+    }
+}

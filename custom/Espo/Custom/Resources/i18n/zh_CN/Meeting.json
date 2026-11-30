@@ -1,0 +1,17 @@
+{
+    "fields": {
+        "salesVisitType": "拜访分类",
+        "salesVisitPlan": "拜访方案",
+        "salesRecording": "拜访录音",
+        "salesTranscript": "录音转写稿",
+        "salesVisitSummary": "已确认纪要",
+        "salesActionSuggestion": "行动建议"
+    },
+    "options": {
+        "salesVisitType": {
+            "FirstVisit": "第一次拜访",
+            "AfterSales": "售后回访",
+            "Demo": "产品演示"
+        }
+    }
+}

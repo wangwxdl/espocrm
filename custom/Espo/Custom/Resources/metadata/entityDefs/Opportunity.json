@@ -1,0 +1,16 @@
+{
+    "fields": {
+        "salesProductLine": {
+            "type": "enum",
+            "options": [
+                "CloudGalaxy",
+                "Lingee"
+            ],
+            "audited": true
+        },
+        "salesNextAction": {
+            "type": "varchar",
+            "maxLength": 255
+        }
+    }
+}

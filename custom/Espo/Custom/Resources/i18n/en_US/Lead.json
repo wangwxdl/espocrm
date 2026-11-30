@@ -1,0 +1,10 @@
+{
+    "fields": {
+        "prospectDistrict": "District",
+        "prospectSourceUrl": "Public source URL",
+        "prospectSourceName": "Source provider",
+        "prospectVerifiedOn": "Contact verified on",
+        "prospectSignal": "Evidence and verification notes"
+    },
+    "options": {}
+}

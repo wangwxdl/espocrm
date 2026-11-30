@@ -1,0 +1,21 @@
+{
+    "fields": {
+        "prospectDistrict": {
+            "type": "varchar",
+            "maxLength": 255
+        },
+        "prospectSourceUrl": {
+            "type": "url"
+        },
+        "prospectSourceName": {
+            "type": "varchar",
+            "maxLength": 255
+        },
+        "prospectVerifiedOn": {
+            "type": "date"
+        },
+        "prospectSignal": {
+            "type": "text"
+        }
+    }
+}

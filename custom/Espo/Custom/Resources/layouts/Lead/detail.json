@@ -1,0 +1,100 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "accountName"
+                }
+            ],
+            [
+                {
+                    "name": "emailAddress"
+                },
+                {
+                    "name": "phoneNumber"
+                }
+            ],
+            [
+                {
+                    "name": "title"
+                },
+                {
+                    "name": "website"
+                }
+            ],
+            [
+                {
+                    "name": "address"
+                },
+                false
+            ]
+        ]
+    },
+    {
+        "label": "Details",
+        "rows": [
+            [
+                {
+                    "name": "status"
+                },
+                {
+                    "name": "source"
+                }
+            ],
+            [
+                {
+                    "name": "opportunityAmount"
+                },
+                {
+                    "name": "campaign"
+                }
+            ],
+            [
+                {
+                    "name": "industry"
+                },
+                false
+            ],
+            [
+                {
+                    "name": "description",
+                    "fullWidth": true
+                }
+            ],
+            [
+                {
+                    "name": "prospectDistrict"
+                },
+                false
+            ],
+            [
+                {
+                    "name": "prospectSourceUrl"
+                },
+                false
+            ],
+            [
+                {
+                    "name": "prospectSourceName"
+                },
+                false
+            ],
+            [
+                {
+                    "name": "prospectVerifiedOn"
+                },
+                false
+            ],
+            [
+                {
+                    "name": "prospectSignal",
+                    "fullWidth": true
+                }
+            ]
+        ]
+    }
+]
