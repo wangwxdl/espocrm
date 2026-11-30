@@ -1,0 +1,4 @@
+{
+    "view": "custom:views/dashlets/handan-assistant",
+    "accessDataList": [{"inPortalDisabled": true}]
+}
